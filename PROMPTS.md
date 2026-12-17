@@ -19,3 +19,31 @@ Mostrame el diff antes de aplicar.
 Agregá a la orden de servicio un campo "Fecha prometida al cliente".
 Debe aparecer en el formulario, en la lista, y la orden no se puede terminar si esa fecha está vacía.
 Seguí las convenciones de AGENTS.md y mostrame el diff antes de aplicar.
+
+## Práctica 2 · Atajo: que el agente arme el borrador del AGENTS.md
+Usalo si tu grupo se traba. El agente arma el borrador y ustedes lo corrigen.
+
+Leé este repositorio y armá un borrador de AGENTS.md en la raíz, usando plantillas/AGENTS.template.md como estructura.
+
+Reglas:
+- Escribilo en español.
+- Incluí solo convenciones que se vean en el código (nombres de modelos, campos, ids de XML, versión del manifest, carpetas, estilo de tests). Basate en lo que hacen los archivos existentes, no en buenas prácticas generales de Odoo.
+- Lo que no puedas deducir del código (glosario del negocio, despliegue, qué no se toca, reglas del equipo) dejalo marcado con [CONFIRMAR]. No inventes.
+- Que sea corto: una línea por regla, sin explicaciones, menos de 60 líneas.
+- Incluí una sección "Reglas al cambiar" con controles concretos al editar este módulo (CSV de permisos, lista data del manifest, @api.depends en campos calculados almacenados).
+- No cambies ningún otro archivo.
+
+Al terminar, mostrame el archivo y listá los [CONFIRMAR] como preguntas que tengo que responder.
+
+### English version
+Read this repository and draft an AGENTS.md file at the repo root, using plantillas/AGENTS.template.md as the structure.
+
+Rules:
+- Write the file in Spanish.
+- Only include conventions you can actually observe in the code (naming of models, fields, XML ids, manifest version format, folder layout, test style). For each one, base it on what the existing files do, not on general Odoo best practices.
+- For anything you cannot infer from the code (business glossary, deployment, what must not be touched, team rules), leave the line in place and mark it with [CONFIRMAR] instead of guessing.
+- Keep it short: one line per rule, no explanations, under 60 lines total.
+- Include a "Reglas al cambiar" section with concrete checks an agent must follow when editing this module (security CSV, manifest data list, @api.depends on stored computed fields).
+- Do not modify any other file.
+
+When you finish, show me the file and list the [CONFIRMAR] items as questions I should answer.
