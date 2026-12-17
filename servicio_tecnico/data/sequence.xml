@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="seq_servicio_orden" model="ir.sequence">
+            <field name="name">Orden de servicio</field>
+            <field name="code">servicio.orden</field>
+            <field name="prefix">OS/%(year)s/</field>
+            <field name="padding">4</field>
+        </record>
+    </data>
+</odoo>

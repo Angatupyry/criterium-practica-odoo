@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_servicio_root" name="Servicio Técnico" sequence="40"/>
+    <menuitem id="menu_servicio_orden" name="Órdenes" parent="menu_servicio_root" action="action_servicio_orden" sequence="10"/>
+</odoo>

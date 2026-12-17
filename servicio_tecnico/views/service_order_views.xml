@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_servicio_orden_tree" model="ir.ui.view">
+        <field name="name">servicio.orden.tree</field>
+        <field name="model">servicio.orden</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="fecha"/>
+                <field name="partner_id"/>
+                <field name="tecnico_id"/>
+                <field name="amount_total" sum="Total"/>
+                <field name="state" widget="badge"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_servicio_orden_form" model="ir.ui.view">
+        <field name="name">servicio.orden.form</field>
+        <field name="model">servicio.orden</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_iniciar" string="Iniciar" type="object" class="btn-primary" invisible="state != 'borrador'"/>
+                    <button name="action_terminar" string="Terminar" type="object" class="btn-primary" invisible="state != 'en_curso'"/>
+                    <button name="action_cancelar" string="Cancelar" type="object" invisible="state in ('terminada', 'cancelada')"/>
+                    <field name="state" widget="statusbar" statusbar_visible="borrador,en_curso,terminada"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="partner_id"/>
+                            <field name="tecnico_id"/>
+                        </group>
+                        <group>
+                            <field name="fecha"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                    </group>
+                    <field name="descripcion" placeholder="¿Qué problema reportó el cliente?"/>
+                    <notebook>
+                        <page string="Trabajos y repuestos">
+                            <field name="line_ids">
+                                <tree editable="bottom">
+                                    <field name="tipo"/>
+                                    <field name="descripcion"/>
+                                    <field name="cantidad"/>
+                                    <field name="precio_unitario"/>
+                                    <field name="descuento"/>
+                                    <field name="currency_id" column_invisible="1"/>
+                                    <field name="subtotal"/>
+                                </tree>
+                            </field>
+                            <group class="oe_subtotal_footer">
+                                <field name="amount_total"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_servicio_orden" model="ir.actions.act_window">
+        <field name="name">Órdenes de servicio</field>
+        <field name="res_model">servicio.orden</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+</odoo>
