@@ -59,7 +59,7 @@
                                     <field name="cantidad"/>
                                     <field name="precio_unitario"/>
                                     <field name="descuento"/>
-                                    <field name="meses_garantia" optional="show" column_invisible="tipo != 'repuesto'"/>
+                                    <field name="meses_garantia" optional="show"/>
                                     <field name="currency_id" column_invisible="1"/>
                                     <field name="subtotal"/>
                                 </tree>
