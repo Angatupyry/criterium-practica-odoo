@@ -1,4 +1,4 @@
-.PHONY: dev down logs
+.PHONY: dev upgrade down logs
 
 dev:
 	docker compose up -d
@@ -10,6 +10,10 @@ dev:
 	@echo ""
 	@echo "Done! Open http://localhost:8069"
 	@echo "Login: admin / admin"
+
+upgrade:
+	docker compose exec -T odoo odoo -d dev -u servicio_tecnico --stop-after-init
+	docker compose restart odoo
 
 down:
 	docker compose down
