@@ -26,6 +26,7 @@ class ServiceOrder(models.Model):
         tracking=True,
     )
     line_ids = fields.One2many("servicio.orden.linea", "orden_id", string="Trabajos y repuestos")
+    garantia_ids = fields.One2many("servicio.garantia", "orden_id", string="Garantías")
     currency_id = fields.Many2one(
         "res.currency", default=lambda self: self.env.company.currency_id
     )
@@ -49,7 +50,18 @@ class ServiceOrder(models.Model):
         self.write({"state": "en_curso"})
 
     def action_terminar(self):
-        self.write({"state": "terminada"})
+        hoy = fields.Date.today()
+        for orden in self:
+            orden.write({"state": "terminada"})
+            lineas_con_garantia = orden.line_ids.filtered(
+                lambda l: l.tipo == "repuesto" and l.meses_garantia > 0
+            )
+            for linea in lineas_con_garantia:
+                self.env["servicio.garantia"].create({
+                    "orden_id": orden.id,
+                    "linea_id": linea.id,
+                    "fecha_inicio": hoy,
+                })
 
     def action_cancelar(self):
         self.write({"state": "cancelada"})
