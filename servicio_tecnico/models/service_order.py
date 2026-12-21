@@ -1,4 +1,7 @@
+from dateutil.relativedelta import relativedelta
+
 from odoo import api, fields, models
+from odoo.exceptions import UserError
 
 
 class ServiceOrder(models.Model):
@@ -26,6 +29,7 @@ class ServiceOrder(models.Model):
         tracking=True,
     )
     line_ids = fields.One2many("servicio.orden.linea", "orden_id", string="Trabajos y repuestos")
+    garantia_ids = fields.One2many("servicio.garantia", "orden_id", string="Garantías")
     currency_id = fields.Many2one(
         "res.currency", default=lambda self: self.env.company.currency_id
     )
@@ -45,11 +49,40 @@ class ServiceOrder(models.Model):
                 vals["name"] = self.env["ir.sequence"].next_by_code("servicio.orden") or "Nuevo"
         return super().create(vals_list)
 
+    def unlink(self):
+        if self.sudo().garantia_ids:
+            raise UserError(
+                "No se puede eliminar una orden de servicio que ya tiene garantías generadas."
+            )
+        return super().unlink()
+
     def action_iniciar(self):
         self.write({"state": "en_curso"})
 
     def action_terminar(self):
-        self.write({"state": "terminada"})
+        # Las órdenes canceladas no generan garantías.
+        a_terminar = self.filtered(lambda o: o.state != "cancelada")
+        a_terminar.write({"state": "terminada"})
+        a_terminar._generar_garantias()
+
+    def _generar_garantias(self):
+        """Crea una garantía por cada línea de repuesto con meses de garantía > 0."""
+        hoy = fields.Date.context_today(self)
+        vals_list = []
+        for orden in self:
+            for linea in orden.line_ids:
+                if linea.tipo != "repuesto" or linea.meses_garantia <= 0 or linea.garantia_ids:
+                    continue
+                vals_list.append(
+                    {
+                        "orden_id": orden.id,
+                        "linea_id": linea.id,
+                        "descripcion": linea.descripcion,
+                        "fecha_inicio": hoy,
+                        "fecha_vencimiento": hoy + relativedelta(months=linea.meses_garantia),
+                    }
+                )
+        return self.env["servicio.garantia"].create(vals_list)
 
     def action_cancelar(self):
         self.write({"state": "cancelada"})

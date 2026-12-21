@@ -50,6 +50,7 @@
                                     <field name="cantidad"/>
                                     <field name="precio_unitario"/>
                                     <field name="descuento"/>
+                                    <field name="meses_garantia" readonly="tipo != 'repuesto'"/>
                                     <field name="currency_id" column_invisible="1"/>
                                     <field name="subtotal"/>
                                 </tree>
@@ -57,6 +58,15 @@
                             <group class="oe_subtotal_footer">
                                 <field name="amount_total"/>
                             </group>
+                        </page>
+                        <page string="Garantías">
+                            <field name="garantia_ids" readonly="1">
+                                <tree>
+                                    <field name="descripcion"/>
+                                    <field name="fecha_inicio"/>
+                                    <field name="fecha_vencimiento"/>
+                                </tree>
+                            </field>
                         </page>
                     </notebook>
                 </sheet>

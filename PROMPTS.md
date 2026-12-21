@@ -71,7 +71,7 @@ Al terminar, mostrame el diff y decime qué criterio de aceptación cubre.
 
 
 ## Práctica 3 · Control final contra la especificación
-Compará todos los cambios contra main (incluidos los que no están commiteados) con specs/garantias.md.
+Compará todos los cambios contra main (incluidos los que no están commiteados) con specs/spec_garantias.md.
 Para cada criterio de aceptación, decime si se cumple, dónde está en el código y qué falta.
 Si un criterio no se puede comprobar leyendo el código, decilo.
 Revisá también si se implementó algo que no pide la especificación o que está fuera de alcance.
