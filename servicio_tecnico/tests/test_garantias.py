@@ -25,10 +25,14 @@ class TestGarantias(TransactionCase):
     def setUp(self):
         super().setUp()
         self.cliente = self.env["res.partner"].create({"name": "Cliente Test"})
-        # Usuario técnico (usuario interno base)
-        self.tecnico = self.env.ref("base.user_demo")
-        # Usuario administrador
         self.admin = self.env.ref("base.user_admin")
+
+        # Usuario interno sin grupos de administración (simula técnico)
+        self.tecnico = self.env["res.users"].create({
+            "name": "Tecnico Test",
+            "login": "tecnico_test_garantias@test.com",
+            "groups_id": [(6, 0, [self.env.ref("base.group_user").id])],
+        })
 
     # CA-1: orden terminada con repuesto 6m → garantía con fechas correctas
     def test_ca1_garantia_creada_al_terminar(self):
@@ -105,30 +109,27 @@ class TestGarantias(TransactionCase):
         hoy = date.today()
         inicio_mes = hoy.replace(day=1)
         fin_mes = (inicio_mes + relativedelta(months=1)) - relativedelta(days=1)
+        mes_siguiente = inicio_mes + relativedelta(months=2)
 
-        # Garantía que vence este mes
+        # Garantía cuya fecha_vencimiento cae exactamente en fin_mes
         orden1 = _orden(self.env, self.cliente, [_linea_repuesto("Dentro", meses=1)])
         orden1.action_iniciar()
         orden1.action_terminar()
         g_dentro = orden1.garantia_ids
-        # Forzar fecha_vencimiento a que caiga dentro del mes actual
-        g_dentro.write({"fecha_inicio": inicio_mes, "meses_garantia": 0})
-        g_dentro.fecha_vencimiento = fin_mes  # campo stored, write directo
         self.env.cr.execute(
             "UPDATE servicio_garantia SET fecha_vencimiento = %s WHERE id = %s",
             (fin_mes, g_dentro.id),
         )
         g_dentro.invalidate_recordset()
 
-        # Garantía que vence el mes que viene
+        # Garantía que vence dos meses después (fuera del filtro)
         orden2 = _orden(self.env, self.cliente, [_linea_repuesto("Fuera", meses=2)])
         orden2.action_iniciar()
         orden2.action_terminar()
         g_fuera = orden2.garantia_ids
-        fecha_fuera = (inicio_mes + relativedelta(months=2))
         self.env.cr.execute(
             "UPDATE servicio_garantia SET fecha_vencimiento = %s WHERE id = %s",
-            (fecha_fuera, g_fuera.id),
+            (mes_siguiente, g_fuera.id),
         )
         g_fuera.invalidate_recordset()
 
@@ -141,6 +142,5 @@ class TestGarantias(TransactionCase):
         orden = _orden(self.env, self.cliente, [_linea_repuesto("Compresor", meses=6)])
         orden.action_iniciar()
         orden.action_terminar()
-        # El campo garantia_ids existe y devuelve el registro correcto
         self.assertEqual(len(orden.garantia_ids), 1)
         self.assertEqual(orden.garantia_ids.orden_id, orden)
