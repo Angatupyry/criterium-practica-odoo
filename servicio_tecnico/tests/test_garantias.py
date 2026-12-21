@@ -111,28 +111,33 @@ class TestGarantias(TransactionCase):
         fin_mes = (inicio_mes + relativedelta(months=1)) - relativedelta(days=1)
         mes_siguiente = inicio_mes + relativedelta(months=2)
 
-        # Garantía cuya fecha_vencimiento cae exactamente en fin_mes
+        # Creamos garantías con meses=1 y meses=2 respectivamente.
+        # Como ambas órdenes se terminan hoy, fecha_vencimiento queda como:
+        #   g_dentro: hoy + 1 mes  (que puede o no caer en este mes dependiendo del día)
+        # Para garantizar el test, forzamos las fechas vía write() en el modelo,
+        # que actualiza el campo stored sin re-disparar _compute porque lo escribimos directamente.
         orden1 = _orden(self.env, self.cliente, [_linea_repuesto("Dentro", meses=1)])
         orden1.action_iniciar()
         orden1.action_terminar()
         g_dentro = orden1.garantia_ids
+        # flush para que el ORM escriba los valores pendientes antes de nuestra sobreescritura
+        self.env.flush_all()
         self.env.cr.execute(
             "UPDATE servicio_garantia SET fecha_vencimiento = %s WHERE id = %s",
             (fin_mes, g_dentro.id),
         )
-        g_dentro.invalidate_recordset()
 
-        # Garantía que vence dos meses después (fuera del filtro)
         orden2 = _orden(self.env, self.cliente, [_linea_repuesto("Fuera", meses=2)])
         orden2.action_iniciar()
         orden2.action_terminar()
         g_fuera = orden2.garantia_ids
+        self.env.flush_all()
         self.env.cr.execute(
             "UPDATE servicio_garantia SET fecha_vencimiento = %s WHERE id = %s",
             (mes_siguiente, g_fuera.id),
         )
-        g_fuera.invalidate_recordset()
 
+        # _search_vence_este_mes consulta fecha_vencimiento directamente en la DB
         este_mes = self.env["servicio.garantia"].search([("vence_este_mes", "=", True)])
         self.assertIn(g_dentro.id, este_mes.ids)
         self.assertNotIn(g_fuera.id, este_mes.ids)
