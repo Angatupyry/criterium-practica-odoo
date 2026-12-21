@@ -2,5 +2,5 @@
 <odoo>
     <menuitem id="menu_servicio_root" name="Servicio Técnico" sequence="40"/>
     <menuitem id="menu_servicio_orden" name="Órdenes" parent="menu_servicio_root" action="action_servicio_orden" sequence="10"/>
-    <menuitem id="menu_servicio_garantia" name="Garantías" parent="menu_servicio_root" action="garantia_views.action_servicio_garantia" sequence="20"/>
+    <menuitem id="menu_servicio_garantia" name="Garantías" parent="menu_servicio_root" action="servicio_tecnico.action_servicio_garantia" sequence="20"/>
 </odoo>
