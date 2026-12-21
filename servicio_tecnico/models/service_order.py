@@ -1,4 +1,5 @@
 from odoo import api, fields, models
+from odoo.exceptions import UserError
 
 
 class ServiceOrder(models.Model):
@@ -65,3 +66,10 @@ class ServiceOrder(models.Model):
 
     def action_cancelar(self):
         self.write({"state": "cancelada"})
+
+    def unlink(self):
+        if self.mapped("garantia_ids"):
+            raise UserError(
+                "No se puede eliminar una orden que ya tiene garantías generadas."
+            )
+        return super().unlink()
