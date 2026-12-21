@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_servicio_garantia_tree" model="ir.ui.view">
+        <field name="name">servicio.garantia.tree</field>
+        <field name="model">servicio.garantia</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="partner_id"/>
+                <field name="descripcion"/>
+                <field name="orden_id"/>
+                <field name="fecha_inicio"/>
+                <field name="fecha_vencimiento"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_servicio_garantia_form" model="ir.ui.view">
+        <field name="name">servicio.garantia.form</field>
+        <field name="model">servicio.garantia</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="partner_id"/>
+                            <field name="orden_id"/>
+                        </group>
+                        <group>
+                            <field name="descripcion"/>
+                            <field name="fecha_inicio"/>
+                            <field name="fecha_vencimiento"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_servicio_garantia_search" model="ir.ui.view">
+        <field name="name">servicio.garantia.search</field>
+        <field name="model">servicio.garantia</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="partner_id"/>
+                <field name="descripcion"/>
+                <filter
+                    string="Vencen este mes"
+                    name="vence_este_mes"
+                    domain="[('vence_este_mes', '=', True)]"
+                />
+                <group expand="0" string="Agrupar por">
+                    <filter string="Cliente" name="group_partner" context="{'group_by': 'partner_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_servicio_garantia" model="ir.actions.act_window">
+        <field name="name">Garantías</field>
+        <field name="res_model">servicio.garantia</field>
+        <field name="view_mode">tree,form</field>
+        <field name="search_view_id" ref="view_servicio_garantia_search"/>
+    </record>
+</odoo>

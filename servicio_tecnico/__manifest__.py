@@ -9,6 +9,7 @@
     "data": [
         "security/ir.model.access.csv",
         "data/sequence.xml",
+        "views/garantia_views.xml",
         "views/service_order_views.xml",
         "views/menus.xml",
     ],
