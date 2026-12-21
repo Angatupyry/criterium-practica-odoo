@@ -23,3 +23,18 @@ servicio_tecnico/
   tests/         tests del módulo
 plantillas/      plantilla de AGENTS.md para completar en clase
 ```
+
+## Clase 2 · Del requerimiento al módulo
+
+Antes de la clase, actualizá tu copia:
+
+```
+git checkout main
+git stash        # solo si tenés cambios sin commitear
+git pull
+```
+
+El requerimiento del cliente está en `clase2/REQUERIMIENTO.md` y la plantilla de especificación en `specs/PLANTILLA_SPEC.md`.
+Si no tenés el AGENTS.md de la clase 1, volvé a armarlo con la plantilla o con el atajo de `PROMPTS.md`.
+
+Nota: en `main` ya está corregido el bug del total de la clase 1.

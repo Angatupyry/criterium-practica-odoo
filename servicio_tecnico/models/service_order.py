@@ -33,7 +33,7 @@ class ServiceOrder(models.Model):
         string="Total", compute="_compute_amount_total", store=True, currency_field="currency_id"
     )
 
-    @api.depends("line_ids")
+    @api.depends("line_ids.subtotal")
     def _compute_amount_total(self):
         for orden in self:
             orden.amount_total = sum(orden.line_ids.mapped("subtotal"))

@@ -47,3 +47,44 @@ Rules:
 - Do not modify any other file.
 
 When you finish, show me the file and list the [CONFIRMAR] items as questions I should answer.
+
+
+---
+
+# Prompts de la Clase 2
+
+## Práctica 2 · Plan antes de tocar código
+Leé la especificación en specs/garantias.md y el código del módulo servicio_tecnico.
+Escribí un plan de implementación en specs/garantias-plan.md con:
+- qué archivos vas a crear o modificar y qué cambia en cada uno,
+- los pasos en orden,
+- cómo se cumple cada criterio de aceptación,
+- dudas o riesgos que veas en la especificación.
+No modifiques ningún otro archivo todavía.
+
+### English version
+Read the specification in specs/garantias.md and the code of the servicio_tecnico module.
+Write an implementation plan in specs/garantias-plan.md with:
+- which files you will create or modify and what changes in each,
+- the steps in order,
+- how each acceptance criterion is met,
+- any doubts or risks you see in the specification.
+Do not modify any other file yet.
+
+## Práctica 3 · Implementar paso a paso
+Implementá el paso [N] de specs/garantias-plan.md siguiendo AGENTS.md.
+Mostrame el diff antes de aplicar y decime qué criterio de aceptación cubre.
+
+### English version
+Implement step [N] of specs/garantias-plan.md following AGENTS.md.
+Show me the diff before applying it and tell me which acceptance criterion it covers.
+
+## Práctica 3 · Control final contra la especificación
+Revisá los cambios de esta rama contra specs/garantias.md.
+Para cada criterio de aceptación, decime si se cumple, dónde en el código, y qué falta.
+No cambies nada.
+
+### English version
+Review the changes on this branch against specs/garantias.md.
+For each acceptance criterion, tell me whether it is met, where in the code, and what is missing.
+Do not change anything.
