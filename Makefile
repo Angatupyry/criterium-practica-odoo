@@ -19,7 +19,7 @@ down:
 	docker compose down
 
 logs:
-	docker compose logs -f
+	docker compose logs -f odoo
 
 log:
 	docker compose logs odoo --since 10m > log.txt
