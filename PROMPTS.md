@@ -94,9 +94,26 @@ Para cada test nuevo, decime qué cambio en el código del módulo lo haría fal
 No cambies nada.
 
 ## Práctica 2 · Diagnóstico con el log
+ ### 1
 Marta reporta: [pegá el reporte].
 Este es el log del servidor cuando pasó: [pegá el log o adjuntá log.txt].
 Encontrá la causa en el código y explicámela. Todavía no cambies nada.
+
+### 2
+Marta reporta que Juan, un técnico, no puede terminar órdenes con repuestos. A ella, que es administradora, sí le funciona.
+Lo reproduje entrando con el usuario tecnico y me sale este error: pegar error
+
+Reglas que no se pueden romper (de specs/garantias.md o clase3/CRITERIOS.md):
+- Los técnicos pueden ver y editar garantías, pero NO borrarlas.
+- Solo el administrador puede borrar garantías.
+
+Antes de cambiar nada:
+1. Explicame qué operación falla, sobre qué modelo, con qué usuario, y qué línea del código o de la configuración lo bloquea.
+2. Explicame por qué al administrador le funciona y al técnico no.
+3. Proponeme al menos dos formas de arreglarlo y, para cada una, qué riesgo tiene y si respeta las reglas de arriba.
+4. Recomendame una y decime por qué.
+
+Cuando elija una opción: aplicala, agregá un test que termine una orden con un usuario técnico, y corré make test para confirmar que el test de "el técnico no puede borrar" sigue pasando.
 
 ## Práctica 2 · Arreglo con test
 Aplicá el arreglo que propusiste y agregá un test que hubiera detectado este bug.
