@@ -114,7 +114,6 @@ Incluí cómo vamos a verificar: make test pasa en Odoo 17 antes de migrar, y ma
 No toques el código hasta que apruebe el plan.
 
 ## Práctica 3 · Migrar y verificar
-## Práctica 3 · Migrar y verificar
 Aplicá solo los cambios necesarios de specs/migracion-18.md, no las mejoras opcionales. Mostrame el diff antes de aplicar.
 Después corré make test18. Si algo falla, explicame por qué antes de arreglarlo.
 No modifiques los tests para que pasen: si un test falla, el problema está en la migración, salvo que me demuestres que el test está mal.
