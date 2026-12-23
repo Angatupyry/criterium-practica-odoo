@@ -1,4 +1,6 @@
-.PHONY: dev upgrade down logs test tecnico dev18 test18
+SHELL := /bin/bash
+.SHELLFLAGS := -o pipefail -c
+.PHONY: dev upgrade down logs test test-raw tecnico dev18 test18
 
 dev:
 	docker compose up -d
@@ -22,6 +24,10 @@ logs:
 	docker compose logs -f
 
 test:
+	docker compose exec -T db dropdb -U odoo --if-exists test
+	docker compose exec -T odoo odoo -d test --without-demo=all -i servicio_tecnico --test-enable --test-tags /servicio_tecnico --stop-after-init --http-port 8071 --log-level=test 2>&1 | tee /tmp/odoo_test.log | awk -f scripts/colorize_tests.awk
+
+test-raw:
 	docker compose exec -T db dropdb -U odoo --if-exists test
 	docker compose exec -T odoo odoo -d test --without-demo=all -i servicio_tecnico --test-enable --test-tags /servicio_tecnico --stop-after-init --http-port 8071 --log-level=test
 
