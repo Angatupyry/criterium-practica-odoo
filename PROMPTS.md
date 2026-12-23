@@ -122,9 +122,16 @@ Mostrame el diff antes de aplicar.
 ## Práctica 3 · Plan de migración
 Tenemos que migrar el módulo servicio_tecnico de Odoo 17 a Odoo 18.
 Este es el error que da make dev18: [pegá el error].
-Escribí un plan en specs/migracion-18.md con todos los cambios necesarios, archivo por archivo.
+Ese error es solo el primero: Odoo los muestra de a uno. Revisá todo el módulo (manifest, modelos, vistas, permisos, tests) y anticipá todos los cambios que exige Odoo 18.
+Escribí un plan en specs/migracion-18.md, archivo por archivo, separando:
+- cambios necesarios para que instale y funcione en Odoo 18,
+- mejoras opcionales que no hacen falta ahora.
+Marcá cualquier cambio del que no estés seguro.
+Incluí cómo vamos a verificar: make test pasa en Odoo 17 antes de migrar, y make test18 pasa después.
 No toques el código hasta que apruebe el plan.
 
 ## Práctica 3 · Migrar y verificar
-Aplicá el plan de specs/migracion-18.md. Mostrame el diff antes de aplicar.
-Después de make test18, si algo falla, explicame por qué antes de arreglarlo.
+Aplicá solo los cambios necesarios de specs/migracion-18.md, no las mejoras opcionales. Mostrame el diff antes de aplicar.
+Después corré make test18. Si algo falla, explicame por qué antes de arreglarlo.
+No modifiques los tests para que pasen: si un test falla, el problema está en la migración, salvo que me demuestres que el test está mal.
+Si hace falta un cambio que no estaba en el plan, agregalo primero a specs/migracion-18.md y avisame.
