@@ -1,4 +1,4 @@
-.PHONY: dev upgrade down logs test tecnico dev18 test18
+.PHONY: dev upgrade down logs log test tecnico dev18 test18
 
 dev:
 	docker compose up -d
@@ -21,13 +21,16 @@ down:
 logs:
 	docker compose logs -f
 
+log:
+	docker compose logs odoo --since 10m > log.txt
+	@echo "Log de los últimos 10 minutos guardado en log.txt"
+
 test:
 	docker compose exec -T db dropdb -U odoo --if-exists test
 	docker compose exec -T odoo odoo -d test --without-demo=all -i servicio_tecnico --test-enable --test-tags /servicio_tecnico --stop-after-init --http-port 8071 --log-level=test
 
 tecnico:
-	printf "env['res.users'].create({'name': 'Juan (técnico)', 'login': 'tecnico', 'password': 'tecnico', 'groups_id': [(6, 0, [env.ref('base.group_user').id])]})\nenv.cr.commit()\n" | docker compose exec -T odoo odoo shell -d dev --no-http
-	@echo "Usuario creado: tecnico / tecnico"
+	docker compose exec -T odoo odoo shell -d dev --no-http < scripts/crear_tecnico.py
 
 dev18:
 	docker compose --profile v18 up -d

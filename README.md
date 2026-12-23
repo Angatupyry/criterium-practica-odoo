@@ -43,3 +43,16 @@ Nota: en `main` ya está corregido el bug del total de la clase 1.
 
 Instrucciones en `clase3/README.md`. En `main` ya está la versión de referencia del módulo de garantías.
 Comandos nuevos: `make test`, `make tecnico`, `make dev18`, `make test18`.
+
+## Si usás Windows
+
+No hace falta instalar `make` ni WSL: el repo trae `make.cmd`, que hace lo mismo que el Makefile.
+Solo necesitás Docker Desktop abierto y Git.
+
+| En el material dice | En PowerShell | En CMD |
+| --- | --- | --- |
+| `make dev` | `.\make dev` | `make dev` |
+| `make test` | `.\make test` | `make test` |
+| `make upgrade`, `make tecnico`, `make dev18`, … | `.\make <comando>` | `make <comando>` |
+
+Para guardar el log y pasárselo al agente: `.\make log` (lo guarda en `log.txt`).

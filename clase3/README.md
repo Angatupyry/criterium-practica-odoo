@@ -6,7 +6,8 @@ En `main` está la versión de referencia del módulo de garantías. Arrancá de
 git checkout main
 git stash        # solo si tenés cambios sin commitear
 git pull
-make down && make dev
+make down
+make dev
 ```
 
 Abrí http://localhost:8069 (admin / admin) y fijate que aparezca el menú **Servicio Técnico › Garantías**.
@@ -22,7 +23,7 @@ Usuario técnico para el reporte 2: `make tecnico` (crea tecnico / tecnico).
 Ver el log del servidor: `make logs`, o guardarlo en un archivo:
 
 ```
-docker compose logs odoo --since 10m > log.txt
+make log        (en Windows: .\make log)
 ```
 
 ## Práctica 3 · Migración a Odoo 18
