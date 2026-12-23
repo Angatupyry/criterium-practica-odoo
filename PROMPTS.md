@@ -77,3 +77,37 @@ Si un criterio no se puede comprobar leyendo el código, decilo.
 Revisá también si se implementó algo que no pide la especificación o que está fuera de alcance.
 No cambies nada.
 
+
+
+---
+
+# Prompts de la Clase 3
+
+## Práctica 1 · Tests desde los criterios
+Leé clase3/CRITERIOS.md y los tests que ya hay en servicio_tecnico/tests/.
+Escribí un test por cada criterio que todavía no tenga uno, con el mismo estilo (TransactionCase).
+Para los permisos, creá un usuario técnico dentro del test.
+No cambies el código del módulo. Mostrame los tests antes de crearlos.
+
+## Práctica 1 · ¿El test prueba lo que dice?
+Para cada test nuevo, decime qué cambio en el código del módulo lo haría fallar.
+No cambies nada.
+
+## Práctica 2 · Diagnóstico con el log
+Marta reporta: [pegá el reporte].
+Este es el log del servidor cuando pasó: [pegá el log o adjuntá log.txt].
+Encontrá la causa en el código y explicámela. Todavía no cambies nada.
+
+## Práctica 2 · Arreglo con test
+Aplicá el arreglo que propusiste y agregá un test que hubiera detectado este bug.
+Mostrame el diff antes de aplicar.
+
+## Práctica 3 · Plan de migración
+Tenemos que migrar el módulo servicio_tecnico de Odoo 17 a Odoo 18.
+Este es el error que da make dev18: [pegá el error].
+Escribí un plan en specs/migracion-18.md con todos los cambios necesarios, archivo por archivo.
+No toques el código hasta que apruebe el plan.
+
+## Práctica 3 · Migrar y verificar
+Aplicá el plan de specs/migracion-18.md. Mostrame el diff antes de aplicar.
+Después de make test18, si algo falla, explicame por qué antes de arreglarlo.

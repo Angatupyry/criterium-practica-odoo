@@ -38,3 +38,8 @@ El requerimiento del cliente está en `clase2/REQUERIMIENTO.md` y la plantilla d
 Si no tenés el AGENTS.md de la clase 1, volvé a armarlo con la plantilla o con el atajo de `PROMPTS.md`.
 
 Nota: en `main` ya está corregido el bug del total de la clase 1.
+
+## Clase 3 · Calidad, testing y migraciones
+
+Instrucciones en `clase3/README.md`. En `main` ya está la versión de referencia del módulo de garantías.
+Comandos nuevos: `make test`, `make tecnico`, `make dev18`, `make test18`.

@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_servicio_garantia_tree" model="ir.ui.view">
+        <field name="name">servicio.garantia.tree</field>
+        <field name="model">servicio.garantia</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="partner_id"/>
+                <field name="repuesto"/>
+                <field name="orden_id"/>
+                <field name="fecha_inicio"/>
+                <field name="meses"/>
+                <field name="fecha_vencimiento"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_servicio_garantia_form" model="ir.ui.view">
+        <field name="name">servicio.garantia.form</field>
+        <field name="model">servicio.garantia</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="partner_id"/>
+                            <field name="repuesto"/>
+                            <field name="orden_id"/>
+                        </group>
+                        <group>
+                            <field name="fecha_inicio"/>
+                            <field name="meses"/>
+                            <field name="fecha_vencimiento"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_servicio_garantia_search" model="ir.ui.view">
+        <field name="name">servicio.garantia.search</field>
+        <field name="model">servicio.garantia</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="partner_id"/>
+                <field name="repuesto"/>
+                <filter name="vencen_este_mes" string="Vencen este mes"
+                        domain="[('fecha_vencimiento', '&gt;=', context_today().strftime('%Y-%m-01')),
+                                 ('fecha_vencimiento', '&lt;', (context_today() + relativedelta(months=1)).strftime('%Y-%m-01'))]"/>
+                <group expand="0" string="Agrupar por">
+                    <filter name="por_cliente" string="Cliente" context="{'group_by': 'partner_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_servicio_garantia" model="ir.actions.act_window">
+        <field name="name">Garantías</field>
+        <field name="res_model">servicio.garantia</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{'search_default_vencen_este_mes': 1}</field>
+    </record>
+</odoo>
