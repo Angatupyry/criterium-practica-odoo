@@ -15,13 +15,18 @@ class Garantia(models.Model):
     meses = fields.Integer(string="Meses de garantía", required=True)
     fecha_inicio = fields.Date(string="Inicio", required=True)
     fecha_vencimiento = fields.Date(
-        string="Vencimiento", compute="_compute_fecha_vencimiento", store=True
+        string="Vencimiento", compute="_compute_fecha_vencimiento", store=True, precompute=True
     )
 
     @api.depends("fecha_inicio", "meses")
     def _compute_fecha_vencimiento(self):
         for garantia in self:
             if garantia.fecha_inicio and garantia.meses:
-                garantia.fecha_vencimiento = garantia.fecha_inicio + relativedelta(months=garantia.meses)
+                garantia.fecha_vencimiento = garantia.fecha_inicio + relativedelta(month=garantia.meses)
             else:
                 garantia.fecha_vencimiento = False
+
+    @api.depends("repuesto", "partner_id")
+    def _compute_display_name(self):
+        for garantia in self:
+            garantia.display_name = f"{garantia.repuesto} · {garantia.partner_id.nombre}"

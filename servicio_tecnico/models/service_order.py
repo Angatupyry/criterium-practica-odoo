@@ -1,4 +1,8 @@
+import logging
+
 from odoo import api, fields, models
+
+_logger = logging.getLogger(__name__)
 
 
 class ServiceOrder(models.Model):
@@ -56,15 +60,20 @@ class ServiceOrder(models.Model):
         for orden in self:
             for linea in orden.line_ids:
                 if linea.tipo == "repuesto" and linea.meses_garantia > 0:
-                    self.env["servicio.garantia"].create(
-                        {
-                            "orden_id": orden.id,
-                            "linea_id": linea.id,
-                            "repuesto": linea.descripcion,
-                            "meses": linea.meses_garantia,
-                            "fecha_inicio": hoy,
-                        }
-                    )
+                    try:
+                        self.env["servicio.garantia"].create(
+                            {
+                                "orden_id": orden.id,
+                                "linea_id": linea.id,
+                                "repuesto": linea.descripcion,
+                                "meses": linea.meses_garantia,
+                                "fecha_inicio": hoy,
+                            }
+                        )
+                    except ValueError:
+                        _logger.warning(
+                            "No se pudo crear la garantía de la línea %s", linea.id, exc_info=True
+                        )
 
     def action_cancelar(self):
         self.write({"state": "cancelada"})
