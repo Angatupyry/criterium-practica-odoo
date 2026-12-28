@@ -1,4 +1,4 @@
-.PHONY: dev upgrade down logs log test tecnico dev18 test18
+.PHONY: dev upgrade down logs log test tecnico dev18 test18 skills
 
 dev:
 	docker compose up -d
@@ -42,3 +42,7 @@ dev18:
 test18:
 	docker compose exec -T db dropdb -U odoo --if-exists test18
 	docker compose exec -T odoo18 odoo -d test18 --without-demo=all -i servicio_tecnico --test-enable --test-tags /servicio_tecnico --stop-after-init --http-port 8071 --log-level=test
+
+skills:
+	rm -rf .claude/skills && mkdir -p .claude && cp -r .agents/skills .claude/skills
+	@echo "Skills copiados de .agents/skills a .claude/skills"

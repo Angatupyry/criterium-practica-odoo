@@ -13,6 +13,7 @@ if /i "%OBJ%"=="test" goto test
 if /i "%OBJ%"=="tecnico" goto tecnico
 if /i "%OBJ%"=="dev18" goto dev18
 if /i "%OBJ%"=="test18" goto test18
+if /i "%OBJ%"=="skills" goto skills
 goto ayuda
 
 :dev
@@ -73,8 +74,14 @@ docker compose exec -T db dropdb -U odoo --if-exists test18
 docker compose exec -T odoo18 odoo -d test18 --without-demo=all -i servicio_tecnico --test-enable --test-tags /servicio_tecnico --stop-after-init --http-port 8071 --log-level=test
 goto fin
 
+:skills
+if exist .claude\skills rmdir /s /q .claude\skills
+xcopy /e /i /y .agents\skills .claude\skills >nul
+echo Skills copiados de .agents\skills a .claude\skills
+goto fin
+
 :ayuda
-echo Uso: make [dev ^| upgrade ^| down ^| logs ^| log ^| test ^| tecnico ^| dev18 ^| test18]
+echo Uso: make [dev ^| upgrade ^| down ^| logs ^| log ^| test ^| tecnico ^| dev18 ^| test18 ^| skills]
 echo En PowerShell escribi .\make en lugar de make.
 
 :fin

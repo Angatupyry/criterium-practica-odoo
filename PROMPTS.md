@@ -80,3 +80,25 @@ No cambies nada.
 
 
 ---
+
+
+---
+
+# Prompts de la Clase 4
+
+## Práctica 1 · Usar un skill
+Usá el skill especificacion con este pedido: [pegá el pedido].
+
+## Práctica 1 · Crear un skill nuevo
+Quiero convertir este prompt que repito seguido en un skill del equipo: [pegá el prompt].
+Creá .agents/skills/<nombre>/SKILL.md con el mismo formato que los skills que ya están (name, description y los pasos).
+La description tiene que decir claramente cuándo usarlo. Mostrámelo antes de guardarlo.
+
+## Práctica 2 · Sin herramientas (antes de tocar el AGENTS.md)
+Marta reporta: [pegá el reporte]. Ya lo reproduje. Encontrá la causa.
+
+## Práctica 2 · Con herramientas (sesión nueva, después de sumar la sección al AGENTS.md)
+Marta reporta: [pegá el reporte]. Ya lo reproduje. Encontrá la causa.
+
+## Práctica 3 · Pedirle la revisión al subagente
+Usá el subagente revisor para revisar los cambios de esta rama contra main y contra clase4/PEDIDO.md.
