@@ -13,7 +13,7 @@ make dev         # en Windows: .\make dev
 
 | Carpeta | Qué es | Quién lo lee |
 | --- | --- | --- |
-| `.agents/skills/` | Skills del equipo (`SKILL.md`) | Codex, Cursor, Copilot |
+| `.agents/skills/` | Skills del equipo (`SKILL.md`), incluido `revisar` | Codex, Cursor, Copilot |
 | `.claude/skills/` | Copia de los mismos skills | Claude Code (también Cursor y Copilot) |
 | `.claude/agents/revisor.md` | Subagente revisor | Claude Code y Cursor |
 | `.github/agents/revisor.agent.md` | El mismo revisor | Copilot |
@@ -27,4 +27,4 @@ Probá los skills que ya están y creá uno nuevo a partir de un prompt del curs
 Rama: `git checkout clase3-bugs` y `make upgrade`. Sumá la sección "Herramientas que podés usar" de `plantillas/AGENTS.template.md` a tu `AGENTS.md` y compará cómo trabaja el agente con y sin ella.
 
 ## Práctica 3 · Subagente revisor
-Rama nueva desde main: `git checkout -b revisor-<grupo>`. El pedido está en `clase4/PEDIDO.md`.
+Rama nueva desde main: `git checkout -b revisor-<grupo>`. El pedido está en `clase4/PEDIDO.md`. Para la revisión: "usá el skill revisar".

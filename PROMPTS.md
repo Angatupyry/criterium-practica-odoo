@@ -154,5 +154,5 @@ Marta reporta: [pegá el reporte]. Ya lo reproduje. Encontrá la causa.
 ## Práctica 2 · Con herramientas (sesión nueva, después de sumar la sección al AGENTS.md)
 Marta reporta: [pegá el reporte]. Ya lo reproduje. Encontrá la causa.
 
-## Práctica 3 · Pedirle la revisión al subagente
-Usá el subagente revisor para revisar los cambios de esta rama contra main y contra clase4/PEDIDO.md.
+## Práctica 3 · Pedir la revisión
+Usá el skill revisar para revisar los cambios de esta rama contra main y contra clase4/PEDIDO.md.
