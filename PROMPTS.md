@@ -154,5 +154,12 @@ Marta reporta: [pegá el reporte]. Ya lo reproduje. Encontrá la causa.
 ## Práctica 2 · Con herramientas (sesión nueva, después de sumar la sección al AGENTS.md)
 Marta reporta: [pegá el reporte]. Ya lo reproduje. Encontrá la causa.
 
+## Práctica 2 · Arreglo con test
+Arreglá la causa que encontraste. Primero escribí un test que reproduzca el error de Marta y mostrame que falla; después hacé el arreglo y corré make test.
+Si para arreglarlo hay que decidir algo del negocio, preguntame antes.
+
+## Práctica 2 · Revisión
+Usá el skill revisar para revisar los cambios de esta rama contra main y contra clase4/REPORTE.md.
+
 ## Práctica 3 · Pedir la revisión
 Usá el skill revisar para revisar los cambios de esta rama contra main y contra clase4/PEDIDO.md.

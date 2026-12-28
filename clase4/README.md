@@ -24,7 +24,7 @@ Si cambiás o agregás un skill en `.agents/skills/`, corré `make skills` (Wind
 Probá los skills que ya están y creá uno nuevo a partir de un prompt del curso que hayas repetido.
 
 ## Práctica 2 · Herramientas propias para el agente
-Rama: `git checkout clase3-bugs` y `make upgrade`. Sumá la sección "Herramientas que podés usar" de `plantillas/AGENTS.template.md` a tu `AGENTS.md` y compará cómo trabaja el agente con y sin ella.
+Marta reportó un error nuevo: está en `clase4/REPORTE.md`, con los pasos. Rama: `git checkout clase4-bug` y `make upgrade`. Sumá la sección "Herramientas que podés usar" de `plantillas/AGENTS.template.md` a tu `AGENTS.md` y compará cómo trabaja el agente con y sin ella.
 
 ## Práctica 3 · Subagente revisor
 Rama nueva desde main: `git checkout -b revisor-<grupo>`. El pedido está en `clase4/PEDIDO.md`. Para la revisión: "usá el skill revisar".
