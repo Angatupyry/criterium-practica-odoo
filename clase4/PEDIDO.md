@@ -11,5 +11,5 @@
 
 1. Pedile al agente el plan con el skill `plan` (sin especificación larga: este pedido es chico).
 2. Implementalo con un test por cada caso.
-3. Antes de hacer commit, pedile al **subagente revisor** que revise los cambios.
+3. Antes de hacer commit, pedí la revisión con el skill **revisar** (lanza el subagente revisor).
 4. Corregí lo que marque como bloqueante o importante.
