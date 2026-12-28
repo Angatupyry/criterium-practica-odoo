@@ -31,6 +31,12 @@ Este archivo se lee al inicio de cada sesión. Mantenelo corto y concreto.
 | [ej. Orden de servicio] | [Pedido de un cliente para reparar o revisar un equipo] |
 | [término] | [significado] |
 
+## Herramientas que podés usar
+Corré estos comandos vos mismo, sin pedirme que te pase nada:
+- Ver el log del servidor: `make log` y leé `log.txt` (en Windows: `.\make log`)
+- Comprobar un cambio: `make test` (en Windows: `.\make test`)
+- Cargar cambios en Odoo: `make upgrade` (en Windows: `.\make upgrade`)
+
 ## Cómo verificar un cambio
 - [ej. correr los tests: `odoo -d test -i servicio_tecnico --test-enable --stop-after-init`]
 - Mostrar siempre el diff antes de aplicar cambios grandes.
