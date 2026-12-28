@@ -32,6 +32,7 @@ class TestServiceOrder(TransactionCase):
         orden = self.env["servicio.orden"].create(
             {
                 "partner_id": cliente.id,
+                "tecnico_id": self.env.user.id,
                 "line_ids": [
                     (0, 0, {"descripcion": "Compresor", "tipo": "repuesto", "cantidad": 1,
                             "precio_unitario": 500, "meses_garantia": 12}),

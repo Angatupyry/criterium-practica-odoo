@@ -65,6 +65,19 @@ class ServiceOrder(models.Model):
                             "fecha_inicio": hoy,
                         }
                     )
+        self._avisar_tecnico()
+
+    def _avisar_tecnico(self):
+        for orden in self:
+            nombre = orden.tecnico_id.name.split()[0]
+            garantias = ", ".join(
+                "%s (%s meses)" % (g.repuesto, g.meses) for g in orden.garantia_ids
+            ) or "sin garantías"
+            orden.message_post(
+                body="Hola %s: la orden %s de %s quedó terminada. Total: %s. Garantías: %s."
+                % (nombre, orden.name, orden.partner_id.name, orden.amount_total, garantias),
+                partner_ids=[orden.tecnico_id.partner_id.id],
+            )
 
     def action_cancelar(self):
         self.write({"state": "cancelada"})
