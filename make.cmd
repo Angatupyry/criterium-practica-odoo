@@ -24,13 +24,13 @@ docker compose exec -T odoo curl -sf http://localhost:8069/web/health >nul 2>&1 
 ping -n 4 127.0.0.1 >nul
 goto espera17
 :listo17
-docker compose exec -T odoo odoo -d dev --without-demo=all -i servicio_tecnico --stop-after-init
+docker compose exec -T odoo odoo -d demo --without-demo=all -i servicio_tecnico --stop-after-init
 echo.
 echo Listo: http://localhost:8069  (admin / admin)
 goto fin
 
 :upgrade
-docker compose exec -T odoo odoo -d dev -u servicio_tecnico --stop-after-init
+docker compose exec -T odoo odoo -d demo -u servicio_tecnico --stop-after-init
 docker compose restart odoo
 goto fin
 
@@ -53,7 +53,7 @@ docker compose exec -T odoo odoo -d test --without-demo=all -i servicio_tecnico 
 goto fin
 
 :tecnico
-docker compose exec -T odoo odoo shell -d dev --no-http < scripts\crear_tecnico.py
+docker compose exec -T odoo odoo shell -d demo --no-http < scripts\crear_tecnico.py
 goto fin
 
 :dev18

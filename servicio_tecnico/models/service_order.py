@@ -33,7 +33,7 @@ class ServiceOrder(models.Model):
         string="Total", compute="_compute_amount_total", store=True, currency_field="currency_id"
     )
 
-    @api.depends("line_ids.subtotal")
+    @api.depends("line_ids")
     def _compute_amount_total(self):
         for orden in self:
             orden.amount_total = sum(orden.line_ids.mapped("subtotal"))
@@ -48,23 +48,12 @@ class ServiceOrder(models.Model):
     def action_iniciar(self):
         self.write({"state": "en_curso"})
 
-    garantia_ids = fields.One2many("servicio.garantia", "orden_id", string="Garantías")
-
     def action_terminar(self):
         self.write({"state": "terminada"})
-        hoy = fields.Date.context_today(self)
-        for orden in self:
-            for linea in orden.line_ids:
-                if linea.tipo == "repuesto" and linea.meses_garantia > 0:
-                    self.env["servicio.garantia"].create(
-                        {
-                            "orden_id": orden.id,
-                            "linea_id": linea.id,
-                            "repuesto": linea.descripcion,
-                            "meses": linea.meses_garantia,
-                            "fecha_inicio": hoy,
-                        }
-                    )
 
     def action_cancelar(self):
         self.write({"state": "cancelada"})
+        for orden in self:
+            orden.message_post(
+                body="Orden cancelada. Se avisó al cliente a %s." % orden.partner_id.email.lower()
+            )

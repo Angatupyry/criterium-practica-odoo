@@ -6,13 +6,13 @@ dev:
 	@until docker compose exec -T odoo curl -sf http://localhost:8069/web/health > /dev/null 2>&1; do \
 		sleep 3; \
 	done
-	docker compose exec -T odoo odoo -d dev --without-demo=all -i servicio_tecnico --stop-after-init
+	docker compose exec -T odoo odoo -d demo --without-demo=all -i servicio_tecnico --stop-after-init
 	@echo ""
 	@echo "Done! Open http://localhost:8069"
 	@echo "Login: admin / admin"
 
 upgrade:
-	docker compose exec -T odoo odoo -d dev -u servicio_tecnico --stop-after-init
+	docker compose exec -T odoo odoo -d demo -u servicio_tecnico --stop-after-init
 	docker compose restart odoo
 
 down:
@@ -30,7 +30,7 @@ test:
 	docker compose exec -T odoo odoo -d test --without-demo=all -i servicio_tecnico --test-enable --test-tags /servicio_tecnico --stop-after-init --http-port 8071 --log-level=test
 
 tecnico:
-	docker compose exec -T odoo odoo shell -d dev --no-http < scripts/crear_tecnico.py
+	docker compose exec -T odoo odoo shell -d demo --no-http < scripts/crear_tecnico.py
 
 dev18:
 	docker compose --profile v18 up -d
