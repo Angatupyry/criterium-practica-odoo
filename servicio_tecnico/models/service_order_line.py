@@ -25,4 +25,4 @@ class ServiceOrderLine(models.Model):
     @api.depends("cantidad", "precio_unitario", "descuento")
     def _compute_subtotal(self):
         for linea in self:
-            linea.subtotal = round(linea.cantidad * linea.precio_unitario * (1 - linea.descuento) / 100, 2)
+            linea.subtotal = round(linea.cantidad * linea.precio_unitario * (1 - linea.descuento / 100), 2)
