@@ -44,6 +44,10 @@ Nota: en `main` ya está corregido el bug del total de la clase 1.
 Instrucciones en `clase3/README.md`. En `main` ya está la versión de referencia del módulo de garantías.
 Comandos nuevos: `make test`, `make tecnico`, `make dev18`, `make test18`.
 
+## Clase 5 · Flujo de equipo e integración continua
+
+Todo está en `clase5/README.md`. El CI está en `.github/workflows/tests.yml` y la plantilla de PR en `.github/pull_request_template.md`.
+
 ## Si usás Windows
 
 No hace falta instalar `make` ni WSL: el repo trae `make.cmd`, que hace lo mismo que el Makefile.

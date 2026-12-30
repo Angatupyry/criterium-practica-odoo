@@ -1,0 +1,24 @@
+name: Tests
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  tests:
+    name: Tests del módulo
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Bajar el código
+        uses: actions/checkout@v4
+
+      - name: Levantar la base de datos
+        run: docker compose up -d --wait db
+
+      - name: Correr los tests de servicio_tecnico
+        run: >
+          docker compose run --rm odoo odoo -d test --without-demo=all
+          -i servicio_tecnico --test-enable --test-tags /servicio_tecnico
+          --stop-after-init --log-level=test

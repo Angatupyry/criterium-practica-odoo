@@ -109,3 +109,22 @@ Usá el skill revisar para revisar los cambios de esta rama contra main y contra
 
 ## Práctica 3 · Pedir la revisión
 Usá el skill revisar para revisar los cambios de esta rama contra main y contra clase4/PEDIDO.md.
+
+---
+
+# Clase 5
+
+## Práctica 1 · Arreglar el CI en rojo (lo hace el docente)
+El CI de este PR está en rojo. Corré make test, encontrá qué test falla y por qué, y arreglá el código, no el test. Explicame qué estaba mal antes de cambiar nada.
+
+## Práctica 2 · Revisión antes del PR
+Usá el skill revisar para revisar los cambios de esta rama contra main.
+
+## Práctica 2 · Descripción del PR
+Completá la plantilla de .github/pull_request_template.md para los cambios de esta rama y guardala en pr.md. Usá el resultado de la revisión que hicimos. No marques ningún punto del checklist que no hayamos hecho de verdad.
+
+## Práctica 3 · AGENTS.md del equipo
+Quiero armar el AGENTS.md que usaríamos en los proyectos reales de Criterium (Odoo, módulos a medida para clientes), no solo en este repo.
+Partí de nuestro AGENTS.md y de clase5/README.md, práctica 3. Hacime primero las preguntas que necesites sobre cómo trabajamos; no inventes convenciones.
+Guardalo en plantillas/AGENTS.criterium.md. Que sea corto: lo que no le sirva al agente, afuera.
+
