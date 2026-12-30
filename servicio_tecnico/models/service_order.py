@@ -68,7 +68,7 @@ class ServiceOrder(models.Model):
 
     def action_cancelar(self):
         self.write({"state": "cancelada"})
-        for orden in self:
+        for orden in self.filtered(lambda o: o.partner_id.email):
             orden.message_post(
                 body="Orden cancelada. Se avisó al cliente a %s." % orden.partner_id.email.lower()
             )

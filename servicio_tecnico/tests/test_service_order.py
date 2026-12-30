@@ -26,3 +26,9 @@ class TestServiceOrder(TransactionCase):
         )
         orden.line_ids.cantidad = 3
         self.assertAlmostEqual(orden.amount_total, 300.0)
+
+    def test_cancelar_cliente_sin_email(self):
+        cliente = self.env["res.partner"].create({"name": "Ferretería Sosa"})
+        orden = self.env["servicio.orden"].create({"partner_id": cliente.id})
+        orden.action_cancelar()
+        self.assertEqual(orden.state, "cancelada")
