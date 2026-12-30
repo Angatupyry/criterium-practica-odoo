@@ -16,6 +16,7 @@ class ServiceOrderLine(models.Model):
     cantidad = fields.Float(string="Cantidad", default=1.0)
     precio_unitario = fields.Monetary(string="Precio unitario", currency_field="currency_id")
     descuento = fields.Float(string="Descuento (%)")
+    meses_garantia = fields.Integer(string="Garantía (meses)")
     currency_id = fields.Many2one(related="orden_id.currency_id")
     subtotal = fields.Monetary(
         string="Subtotal", compute="_compute_subtotal", store=True, currency_field="currency_id"
